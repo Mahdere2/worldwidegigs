@@ -8,7 +8,7 @@ TODAY=date(2026,12,15)
 class ValidateTests(unittest.TestCase):
  def test_current_data_valid(self): self.assertEqual(validate(DATA,TODAY),[])
  def test_unknown_referral_rejected(self):
-  d=copy.deepcopy(DATA); j=next(x for x in d['listings'] if x['link_type']=='direct'); j['apply_url']+='?ref=someoneelse'; self.assertTrue(validate(d,TODAY))
+  d=copy.deepcopy(DATA); j=next(x for x in d['listings'] if x['link_type']=='direct'); j['apply_url']+=('&' if '?' in j['apply_url'] else '?')+'ref=someoneelse'; self.assertTrue(validate(d,TODAY))
  def test_referral_must_be_sherif_micro1(self):
   d=copy.deepcopy(DATA); j=next(x for x in d['listings'] if x['link_type']=='referral'); j['apply_url']=j['apply_url'].replace('40f643d1','00000000'); self.assertTrue(validate(d,TODAY))
  def test_duplicate_url_rejected(self):
