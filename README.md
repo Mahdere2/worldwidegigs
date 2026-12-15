@@ -1,43 +1,46 @@
 # WorldwideGigs
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+WorldwideGigs is a verified remote jobs board for AI and software work. It lists roles from Mercor, micro1, Turing, Begun and other hiring platforms, with pay, country eligibility, checked date and apply link type shown plainly.
 
-WorldwideGigs is a global remote jobs board. It lists remote jobs from hiring platforms around the world, with filters for country, pay and category. Every Apply button takes you to the hiring platform to complete the application there.
-
-**Live: [worldwidegigs.vercel.app](https://worldwidegigs.vercel.app)** — 34 remote listings, searchable and filterable.
+**Live: [worldwidegigs.vercel.app](https://worldwidegigs.vercel.app)**
 
 ## What it lists
 
-Remote roles from platforms including Mercor, micro1, Turing, Rise Data Labs, Braintrust, Wellfound and more. Each listing shows the title, platform, pay, category, eligibility and closing date, and links straight to the hiring platform's own apply page. No aggregator middlemen: every link goes to the platform itself.
+45 checked listings at the 15 December 2026 update. Every card shows the title, platform, pay where stated, category, eligibility, checked date and whether the apply link is a referral link or a direct apply link. Referral links may earn WorldwideGigs a reward at no extra cost to the applicant. Direct apply links carry no referral reward.
 
-Some apply links may earn the site a referral reward, and the page says so.
+When a platform does not confirm Nigeria or worldwide eligibility, the card says eligibility is not confirmed instead of guessing. Roles can fill or close without notice, so confirm details on the hiring platform before applying.
 
 ## Run it
 
-This is a plain static site with no build step and no frameworks. Serve the folder over HTTP and open index.html, for example:
+This is a plain static site with no build step and no frameworks. Serve the folder over HTTP and open index.html:
 
 ```text
 python3 -m http.server
 ```
 
+## Validate listings
+
+```text
+python3 scripts/validate.py
+python3 -m unittest discover -s tests -v
+```
+
+Validation checks required fields, HTTPS apply links, duplicate links, checked date freshness, pay band consistency, logo files and referral link ownership. Only the known WorldwideGigs micro1 referral link may be marked as a referral link. Every other listing must be direct.
+
 ## How it is built
 
-- `index.html` is the page.
-- `styles.css` is all of the styling.
-- `app.js` renders the listings and runs search and filters.
-- `data/jobs.json` holds every listing: title, platform, pay, category, eligibility, closing date, apply link and logo.
-- `assets/logos/` holds each hiring platform logo as a local file, so the site works anywhere with no outside requests.
-
-## Listings
-
-Listings are checked and updated regularly. Some apply links may earn the site a referral reward, and the page says so.
+* `index.html` is the page.
+* `styles.css` is all of the styling.
+* `app.js` renders listings and runs search, filters and sorting.
+* `data/jobs.json` holds every listing.
+* `assets/logos/` holds local platform logos where available.
+* `scripts/validate.py` protects listing quality.
+* `tests/` holds validation tests.
 
 ## Deploy
 
-The site deploys as a static site, for example on Vercel. Point the worldwidegigs.com domain at the deployment when ready.
+The site deploys as a static site on Vercel. A custom domain can be pointed at the deployment when ready.
 
----
+## License
 
-## 📄 License
-
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
