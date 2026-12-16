@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from validate import validate
 DATA=json.loads((Path(__file__).resolve().parents[1]/"data/jobs.json").read_text())
-TODAY=date(2026,12,15)
+TODAY=date.fromisoformat(DATA["last_updated"])
 class ValidateTests(unittest.TestCase):
  def test_current_data_valid(self): self.assertEqual(validate(DATA,TODAY),[])
  def test_unknown_referral_rejected(self):
