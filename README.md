@@ -6,7 +6,7 @@ WorldwideGigs is a verified remote jobs board for AI and software work. It lists
 
 ## What it lists
 
-157 checked listings at the 18 December 2026 update. Every card shows the title, platform, pay where stated, category, eligibility, checked date and whether the apply link is a referral link or a direct apply link. Referral links may earn WorldwideGigs a reward at no extra cost to the applicant. Direct apply links carry no referral reward.
+191 checked listings at the 19 December 2026 update. Every card shows the title, platform, pay where stated, category, eligibility, checked date and whether the apply link is a referral link or a direct apply link. Referral links may earn WorldwideGigs a reward at no extra cost to the applicant. Direct apply links carry no referral reward.
 
 When a platform does not confirm Nigeria or worldwide eligibility, the card says eligibility is not confirmed instead of guessing. Roles can fill or close without notice, so confirm details on the hiring platform before applying.
 
