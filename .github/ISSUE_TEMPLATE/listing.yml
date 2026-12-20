@@ -1,0 +1,40 @@
+name: Listing report
+description: Report a closed listing, wrong pay, wrong eligibility or a broken apply link
+title: "Listing: "
+labels: ["help wanted"]
+body:
+  - type: input
+    id: listing
+    attributes:
+      label: Listing title and platform
+      description: Copy the title and platform exactly as the card shows them.
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong
+      options:
+        - The role has closed
+        - The pay is wrong or missing
+        - The country eligibility is wrong
+        - The apply link is broken
+        - The apply link type is wrong
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence from the hiring platform
+      description: Link the hiring platform page and quote what it states about pay, eligibility or closing. State the date you checked it.
+    validations:
+      required: true
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Contribution intent
+      options:
+        - I can open a pull request with the fix
+        - I can help verify the fix
+        - I am reporting only

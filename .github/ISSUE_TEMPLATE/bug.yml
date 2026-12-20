@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem with the site or the validator
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened, in plain language?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Give the smallest steps that reproduce the problem. Redact every secret and personal detail.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Screenshots, test output or listing title where safe to share.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, device and the page address where you saw the problem.

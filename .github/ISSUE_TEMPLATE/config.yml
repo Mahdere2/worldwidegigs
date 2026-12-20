@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security reporting
+    url: https://github.com/Sharif899/worldwidegigs/security/policy
+    about: Report vulnerabilities privately. Do not post secrets in public issues.
+  - name: Contribution guide
+    url: https://github.com/Sharif899/worldwidegigs/blob/main/CONTRIBUTING.md
+    about: Read the listing quality, test and pull request standard before contributing.

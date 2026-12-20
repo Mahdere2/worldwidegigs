@@ -15,6 +15,10 @@
       return url.protocol === "https:" ? url.href : "#";
     } catch (e) { return "#"; }
   }
+  function safeLogo(value) {
+    var logo = String(value || "");
+    return /^assets\/logos\/[A-Za-z0-9._-]+\.(png|svg|jpg|jpeg|webp|ico)$/.test(logo) ? logo : "";
+  }
   function formatDate(iso) {
     if (!iso) return "";
     var p = String(iso).split("-");
@@ -73,8 +77,9 @@
     return String(platform || "?").split(/\s+/).map(function (w) { return w.charAt(0); }).join("").slice(0, 2).toUpperCase();
   }
   function card(job) {
-    var logo = job.logo
-      ? '<img class="job-logo" src="' + esc(job.logo) + '" alt="' + esc(job.platform) + ' logo" loading="lazy" width="48" height="48">'
+    var logoPath = safeLogo(job.logo);
+    var logo = logoPath
+      ? '<img class="job-logo" src="' + esc(logoPath) + '" alt="' + esc(job.platform) + ' logo" loading="lazy" width="48" height="48">'
       : '<span class="job-logo job-initials" aria-hidden="true">' + esc(initials(job.platform)) + "</span>";
     var pay = job.pay ? '<span class="chip chip-pay">' + esc(job.pay) + "</span>" : '<span class="chip chip-muted">Pay not stated</span>';
     var category = job.category === "platform" ? "Platform to join" : job.category;
