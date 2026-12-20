@@ -44,6 +44,7 @@ Run the full check before opening a pull request:
 python3 scripts/validate.py
 python3 -m unittest discover -s tests -v
 node --check app.js
+node --test tests/search.test.js
 ```
 
 The validator checks required fields, HTTPS apply links, duplicate links, checked date freshness, closing dates, pay presence against pay band, local logo files, safe logo artwork and referral link ownership. Continuous integration runs the same tests plus a dated validation run, and a scheduled workflow fails when listings go stale.

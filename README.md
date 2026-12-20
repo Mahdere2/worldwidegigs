@@ -47,7 +47,7 @@ Start with an issue labelled `good first issue` or `help wanted` at https://gith
 
 * `index.html` is the page.
 * `styles.css` is all of the styling.
-* `app.js` renders listings and runs search, filters and sorting. Listing text is escaped before rendering, apply links must be HTTPS and logos must be local files.
+* `app.js` renders listings and runs search, filters and sorting. Search also matches stated pay, contract type and hours, regardless of case. Listing text is escaped before rendering, apply links must be HTTPS and logos must be local files.
 * `data/jobs.json` holds every listing.
 * `assets/logos/` holds local platform logos where available.
 * `scripts/validate.py` protects listing quality.
