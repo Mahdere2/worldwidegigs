@@ -50,7 +50,8 @@
   }
   function matches(job, f) {
     if (f.q) {
-      var hay = [job.title, job.platform, job.description, job.category, job.eligibility].join(" ").toLowerCase();
+      var hay = [job.title, job.platform, job.description, job.category, job.eligibility,
+        job.pay, job.contract_type, job.hours].join(" ").toLowerCase();
       if (hay.indexOf(f.q) === -1) return false;
     }
     if (f.platform !== "all" && job.platform !== f.platform) return false;
