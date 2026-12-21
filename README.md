@@ -61,3 +61,8 @@ The site deploys as a static site on Vercel. A custom domain can be pointed at t
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+## Star And Help Keep Listings Honest
+
+WorldwideGigs lists 215 live AI roles with Nigeria eligible, worldwide and eligibility not confirmed labels shown plainly. If it saved you time, star the repo. If you spot a wrong eligibility label, open an issue with the employer line that proves the correct label. Honest labels are the product.
+
