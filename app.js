@@ -104,7 +104,7 @@
   function render() {
     var f = filters();
     var shown = sortJobs(allJobs.filter(function (job) { return matches(job, f); }), f.sort);
-    els.jobs.innerHTML = shown.length ? shown.map(card).join("") : '<p class="empty">No roles match your filters. Clear the filters or widen your search.</p>';
+    els.jobs.innerHTML = shown.length ? shown.map(card).join("") : '<p class="empty">No roles match your filters. Try a wider search. <button type="button" class="clear empty-clear" id="clear-empty-filters">Clear filters</button></p>';
     els.results.innerHTML = "Showing <strong>" + shown.length + "</strong> of <strong>" + allJobs.length + "</strong> " + (allJobs.length === 1 ? "role" : "roles");
   }
   function fillPlatforms() {
@@ -125,12 +125,18 @@
   }
   ["search"].forEach(function (id) { els[id].addEventListener("input", render); });
   ["platform","eligibility","category","pay-band","link-type","sort","pay-stated"].forEach(function (id) { els[id].addEventListener("change", render); });
-  els.clear.addEventListener("click", function () {
+  function clearFilters() {
     els.search.value = "";
     ["platform","eligibility","category","pay-band","link-type"].forEach(function (id) { els[id].value = "all"; });
     els.sort.value = "checked";
     els["pay-stated"].checked = false;
     render();
+  }
+  els.clear.addEventListener("click", clearFilters);
+  els.jobs.addEventListener("click", function (event) {
+    if (event.target.id !== "clear-empty-filters") return;
+    clearFilters();
+    els.search.focus();
   });
 
   fetch("data/jobs.json")

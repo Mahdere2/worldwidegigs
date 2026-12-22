@@ -372,6 +372,8 @@ body {
 .filters{box-shadow:0 10px 30px rgba(15,42,67,.06)}
 .clear{align-self:flex-end;border:1px solid var(--line);background:#fff;color:var(--accent-dark);font:inherit;font-weight:700;border-radius:6px;padding:9px 14px;cursor:pointer}
 .clear:hover{background:#e8f2f6}
+.clear:focus-visible{outline:3px solid var(--accent-dark);outline-offset:2px}
+.empty-clear{display:block;margin-top:12px}
 .job-card{box-shadow:0 6px 22px rgba(15,42,67,.05)}
 .job-card:hover{border-color:#b9cfdd}
 .job-initials{display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent-dark);background:#e8f2f6}
